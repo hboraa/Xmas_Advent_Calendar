@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>마음 배달 산타의 25일</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              christmas: {
+                red: '#D32F2F',
+                darkRed: '#B71C1C',
+                green: '#2E7D32',
+                darkGreen: '#1B5E20',
+                gold: '#FFD700',
+                cream: '#FDFBF7',
+                night: '#0F172A',
+              }
+            },
+            fontFamily: {
+              display: ['"Do Hyeon"', 'sans-serif'],
+              body: ['"Noto Sans KR"', 'sans-serif'],
+              handwriting: ['"Gowun Dodum"', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Noto Sans KR', sans-serif;
+        background-color: #0F172A;
+        color: white;
+      }
+      /* Stripe Pattern for gift box look */
+      .bg-stripe-red {
+        background: repeating-linear-gradient(
+          45deg,
+          #D32F2F,
+          #D32F2F 10px,
+          #B71C1C 10px,
+          #B71C1C 20px
+        );
+      }
+      .bg-stripe-green {
+        background: repeating-linear-gradient(
+          45deg,
+          #2E7D32,
+          #2E7D32 10px,
+          #1B5E20 10px,
+          #1B5E20 20px
+        );
+      }
+      .bg-stripe-white {
+        background: repeating-linear-gradient(
+          45deg,
+          #FDFBF7,
+          #FDFBF7 10px,
+          #E5E7EB 10px,
+          #E5E7EB 20px
+        );
+      }
+      
+      .perspective-1000 {
+        perspective: 1000px;
+      }
+      .transform-style-3d {
+        transform-style: preserve-3d;
+      }
+      .backface-hidden {
+        backface-visibility: hidden;
+      }
+      .rotate-y-180 {
+        transform: rotateY(180deg);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
