@@ -138,6 +138,7 @@ export const ReadMessageModal: React.FC<ReadMessageModalProps> = ({ messages, us
                             src={dailyImage || currentMessage.imageUrl}
                             alt="Daily Theme"
                             className="w-full h-auto object-cover max-h-60"
+                            onError={(e) => { e.currentTarget.parentElement!.style.display = 'none'; }}
                         />
                     </div>
 

@@ -5,10 +5,13 @@ import { SnowEffect } from './components/SnowEffect';
 import { MBTITest } from './components/MBTITest';
 import { CalendarView } from './components/CalendarView';
 import { UserProfile } from './types';
-import { MBTI_RESULTS } from './constants';
+import { MBTI_RESULTS, DAY_STYLES } from './constants';
 import { saveUser, getUser } from './services/mockBackend';
 import { Button } from './components/Button';
 // getRecommendedProduct import removed
+
+// Decorative tiles shown on the intro screen
+const INTRO_PREVIEW_TILES = [9, 10, 14, 4, 25].map((day) => DAY_STYLES[day - 1]);
 
 // Calendar Page Wrapper
 const CalendarPage: React.FC = () => {
@@ -76,6 +79,19 @@ const HomePage: React.FC = () => {
             {/* Intro Screen */}
             {mode === 'intro' && (
                 <div className="z-10 flex flex-col items-center justify-center h-full min-h-screen p-6 text-center animate-fade-in max-w-md">
+                    {/* Mini Calendar Preview */}
+                    <div className="grid grid-cols-5 gap-2 mb-8">
+                        {INTRO_PREVIEW_TILES.map((tile, i) => (
+                            <div
+                                key={tile.day}
+                                className={`relative w-12 h-12 rounded-lg border-b-4 flex items-center justify-center text-xl shadow-lg ${tile.color} ${i % 2 === 0 ? '-rotate-6' : 'rotate-6'}`}
+                            >
+                                <span className="absolute top-0.5 left-1 font-display text-[10px] leading-none">{tile.day}</span>
+                                {tile.icon || '🎁'}
+                            </div>
+                        ))}
+                    </div>
+
                     <div className="bg-[#0F172A]/20 backdrop-blur-sm p-8 rounded-3xl border border-white/10 shadow-xl">
                         <div className="text-6xl mb-6 animate-bounce">🎅</div>
                         <h1 className="text-4xl font-display mb-2 drop-shadow-md">
@@ -89,6 +105,10 @@ const HomePage: React.FC = () => {
                             시작하기
                         </Button>
                     </div>
+
+                    <p className="mt-8 font-handwriting text-[#FFD700]/90 text-sm">
+                        12월 1일부터 25일까지, 매일 한 칸씩 열어보세요 ✨
+                    </p>
                 </div>
             )}
 
@@ -125,7 +145,7 @@ const HomePage: React.FC = () => {
                         </h3>
 
                         <div className="text-left bg-gray-50 p-4 rounded-xl border border-gray-100 mb-6">
-                            <p className="whitespace-pre-wrap text-sm leading-relaxed text-gray-600 font-medium">
+                            <p className="whitespace-pre-wrap break-keep text-sm leading-relaxed text-gray-600 font-medium">
                                 {mbtiResult.description}
                             </p>
                         </div>
@@ -160,8 +180,9 @@ const HomePage: React.FC = () => {
 
                     <Button
                         fullWidth
+                        variant="cream"
                         onClick={() => navigate(`/calendar/${createdUser.id}`)}
-                        className="animate-pulse shadow-xl"
+                        className="shadow-xl"
                     >
                         내 캘린더 보러가기 →
                     </Button>

@@ -242,33 +242,17 @@ export const SANTA_MESSAGES = [
   "메리 크리스마스! 세상에서 가장 행복한 하루 보내길!"
 ];
 
-export const DAILY_IMAGES = [
-  'https://images.unsplash.com/photo-1544979590-77e8a93e5066?w=800&q=80', // 1: Ornaments/Toy
-  'https://images.unsplash.com/photo-1607519962512-32a76f235540?w=800&q=80', // 2: Toy Car with Tree
-  'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=800&q=80', // 3: Santa Figure
-  'https://images.unsplash.com/photo-1543598012-1f480373df89?w=800&q=80', // 4: Countdown Cube
-  'https://images.unsplash.com/photo-1606830733747-0e629a7c333a?w=800&q=80', // 5: Gingerbread
-  'https://images.unsplash.com/photo-1576426863848-c2185fc6e818?w=800&q=80', // 6: Cozy Mug
-  'https://images.unsplash.com/photo-1512474932049-78ea796bfae4?w=800&q=80', // 7: Felt Heart/Decoration
-  'https://images.unsplash.com/photo-1577457718041-38520286b774?w=800&q=80', // 8: Socks
-  'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80', // 9: Wreath
-  'https://images.unsplash.com/photo-1481391319762-47d936624b36?w=800&q=80', // 10: Cookies
-  'https://images.unsplash.com/photo-1511268011861-691ed6d995aa?w=800&q=80', // 11: Ornaments/Gold
-  'https://images.unsplash.com/photo-1544979590-77e8a93e5066?w=800&q=80', // 12: Ornaments (Repeat)
-  'https://images.unsplash.com/photo-1607519962512-32a76f235540?w=800&q=80', // 13: Toy Car (Repeat)
-  'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=800&q=80', // 14: Santa (Repeat)
-  'https://images.unsplash.com/photo-1543598012-1f480373df89?w=800&q=80', // 15: Countdown (Repeat)
-  'https://images.unsplash.com/photo-1606830733747-0e629a7c333a?w=800&q=80', // 16: Gingerbread (Repeat)
-  'https://images.unsplash.com/photo-1576426863848-c2185fc6e818?w=800&q=80', // 17: Cozy Mug (Repeat)
-  'https://images.unsplash.com/photo-1512474932049-78ea796bfae4?w=800&q=80', // 18: Felt Heart (Repeat)
-  'https://images.unsplash.com/photo-1577457718041-38520286b774?w=800&q=80', // 19: Socks (Repeat)
-  'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80', // 20: Wreath (Repeat)
-  'https://images.unsplash.com/photo-1481391319762-47d936624b36?w=800&q=80', // 21: Cookies (Repeat)
-  'https://images.unsplash.com/photo-1511268011861-691ed6d995aa?w=800&q=80', // 22: Ornaments (Repeat)
-  'https://images.unsplash.com/photo-1544979590-77e8a93e5066?w=800&q=80', // 23: Ornaments (Repeat)
-  'https://images.unsplash.com/photo-1607519962512-32a76f235540?w=800&q=80', // 24: Toy Car (Repeat)
-  'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=800&q=80', // 25: Santa (Repeat)
+// Local illustrations (public/images), cycled across the 25 days
+const LOCAL_DAILY_IMAGES = [
+  '/images/santa_message_snowman_gift_1764917383902.png',
+  '/images/santa_message_reindeer_cute_1764917406388.png',
+  '/images/santa_message_santa_chimney_1764917425883.png',
+  '/images/santa_message_cozy_fireplace_1764916647062.png',
+  '/images/santa_message_snowy_window_1764916665507.png',
+  '/images/santa_message_cookies_milk_1764916684660.png',
 ];
+
+export const DAILY_IMAGES = Array.from({ length: 25 }, (_, i) => LOCAL_DAILY_IMAGES[i % LOCAL_DAILY_IMAGES.length]);
 
 export const GIFT_CATEGORY_IMAGES: Record<string, string> = {
   Mood: 'https://images.unsplash.com/photo-1541447237128-f4cac6138fbe?w=800&q=80', // Mood/Light (Clearer bulb/light)
@@ -283,30 +267,39 @@ export const GIFT_CATEGORY_IMAGES: Record<string, string> = {
 };
 
 // Configuration for Calendar Styling
+const TILE_COLORS = [
+  'bg-[#D32F2F] border-[#8E1616] text-[#FDFBF7]',
+  'bg-[#2E7D32] border-[#1B5E20] text-[#FDFBF7]',
+  'bg-stripe-red border-[#8E1616] text-[#FDFBF7]',
+  'bg-[#1E3A5F] border-[#0F172A] text-[#FDFBF7]',
+  'bg-stripe-green border-[#1B5E20] text-[#FDFBF7]',
+];
+const SPECIAL_TILE_COLOR = 'bg-[#FFD700] border-[#B8860B] text-[#8E1616]';
+
 export const DAY_STYLES = [
-  { day: 1, color: 'bg-[#8E1616]', icon: '' },
-  { day: 2, color: 'bg-[#8E1616]', icon: '' },
-  { day: 3, color: 'bg-[#8E1616]', icon: '' },
-  { day: 4, color: 'bg-[#8E1616]', icon: '' },
-  { day: 5, color: 'bg-[#8E1616]', icon: '' },
-  { day: 6, color: 'bg-[#8E1616]', icon: '' },
-  { day: 7, color: 'bg-[#8E1616]', icon: '' },
-  { day: 8, color: 'bg-[#8E1616]', icon: '' },
-  { day: 9, color: 'bg-[#8E1616]', icon: '✉️' },
-  { day: 10, color: 'bg-[#8E1616]', icon: '⛄' },
-  { day: 11, color: 'bg-[#8E1616]', icon: '🕯️' },
-  { day: 12, color: 'bg-[#8E1616]', icon: '' },
-  { day: 13, color: 'bg-[#8E1616]', icon: '🎄' },
-  { day: 14, color: 'bg-[#8E1616]', icon: '🎂' },
-  { day: 15, color: 'bg-[#8E1616]', icon: '' },
-  { day: 16, color: 'bg-[#8E1616]', icon: '🏠' },
-  { day: 17, color: 'bg-[#8E1616]', icon: '🎁' },
-  { day: 18, color: 'bg-[#8E1616]', icon: '' },
-  { day: 19, color: 'bg-[#8E1616]', icon: '' },
-  { day: 20, color: 'bg-[#8E1616]', icon: '' },
-  { day: 21, color: 'bg-[#8E1616]', icon: '' },
-  { day: 22, color: 'bg-[#8E1616]', icon: '' },
-  { day: 23, color: 'bg-[#8E1616]', icon: '' },
-  { day: 24, color: 'bg-[#8E1616]', icon: '⛪' },
-  { day: 25, color: 'bg-[#D32F2F]', icon: '🌟' },
+  { day: 1, color: TILE_COLORS[0], icon: '' },
+  { day: 2, color: TILE_COLORS[1], icon: '' },
+  { day: 3, color: TILE_COLORS[2], icon: '' },
+  { day: 4, color: TILE_COLORS[3], icon: '' },
+  { day: 5, color: TILE_COLORS[4], icon: '' },
+  { day: 6, color: TILE_COLORS[2], icon: '' },
+  { day: 7, color: TILE_COLORS[3], icon: '' },
+  { day: 8, color: TILE_COLORS[4], icon: '' },
+  { day: 9, color: TILE_COLORS[0], icon: '✉️' },
+  { day: 10, color: TILE_COLORS[1], icon: '⛄' },
+  { day: 11, color: TILE_COLORS[4], icon: '🕯️' },
+  { day: 12, color: TILE_COLORS[0], icon: '' },
+  { day: 13, color: TILE_COLORS[1], icon: '🎄' },
+  { day: 14, color: TILE_COLORS[2], icon: '🎂' },
+  { day: 15, color: TILE_COLORS[3], icon: '' },
+  { day: 16, color: TILE_COLORS[1], icon: '🏠' },
+  { day: 17, color: TILE_COLORS[2], icon: '🎁' },
+  { day: 18, color: TILE_COLORS[3], icon: '' },
+  { day: 19, color: TILE_COLORS[4], icon: '' },
+  { day: 20, color: TILE_COLORS[0], icon: '' },
+  { day: 21, color: TILE_COLORS[3], icon: '' },
+  { day: 22, color: TILE_COLORS[4], icon: '' },
+  { day: 23, color: TILE_COLORS[0], icon: '' },
+  { day: 24, color: SPECIAL_TILE_COLOR, icon: '🎅' },
+  { day: 25, color: SPECIAL_TILE_COLOR, icon: '🌟' },
 ];
